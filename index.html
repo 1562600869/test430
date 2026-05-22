@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生命游戏模拟器 - Game of Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>生命游戏</h1>
+                <p class="subtitle">Game of Life Simulator</p>
+            </div>
+
+            <div class="control-section">
+                <h2>控制</h2>
+                <div class="control-buttons">
+                    <button id="playBtn" class="btn primary">▶ 开始</button>
+                    <button id="stepBtn" class="btn">⏭ 单步</button>
+                    <button id="clearBtn" class="btn danger">🗑 清空</button>
+                </div>
+                <div class="speed-control">
+                    <label>演化速度</label>
+                    <input type="range" id="speedSlider" min="1" max="60" value="10">
+                    <span id="speedValue">10 gen/s</span>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h2>规则 (B/S)</h2>
+                <div class="rule-input">
+                    <input type="text" id="ruleInput" value="B3/S23" placeholder="B3/S23">
+                    <p class="hint">出生条件/存活条件，如B36/S23</p>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h2>细胞状态</h2>
+                <div class="state-control">
+                    <label>状态数量</label>
+                    <select id="stateCount">
+                        <option value="2">2 种（标准）</option>
+                        <option value="3">3 种</option>
+                        <option value="4">4 种</option>
+                        <option value="5">5 种</option>
+                        <option value="6">6 种</option>
+                        <option value="7">7 种</option>
+                        <option value="8">8 种</option>
+                    </select>
+                </div>
+                <div class="state-picker" id="statePicker"></div>
+            </div>
+
+            <div class="control-section">
+                <h2>对称绘制</h2>
+                <div class="symmetry-options">
+                    <label><input type="radio" name="symmetry" value="none" checked> 无</label>
+                    <label><input type="radio" name="symmetry" value="horizontal"> 水平</label>
+                    <label><input type="radio" name="symmetry" value="vertical"> 垂直</label>
+                    <label><input type="radio" name="symmetry" value="both"> 四向</label>
+                    <label><input type="radio" name="symmetry" value="rotate"> 旋转</label>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h2>预设图案</h2>
+                <div class="pattern-categories">
+                    <button class="category-btn active" data-category="all">全部</button>
+                    <button class="category-btn" data-category="still">静物</button>
+                    <button class="category-btn" data-category="oscillator">振荡器</button>
+                    <button class="category-btn" data-category="spaceship">飞船</button>
+                    <button class="category-btn" data-category="gun">枪</button>
+                </div>
+                <div class="pattern-grid" id="patternGrid"></div>
+            </div>
+
+            <div class="control-section">
+                <h2>导入导出 (RLE)</h2>
+                <div class="io-controls">
+                    <button id="importBtn" class="btn">📂 导入RLE</button>
+                    <button id="exportBtn" class="btn">💾 导出RLE</button>
+                    <input type="file" id="fileInput" accept=".rle,.txt" style="display:none">
+                </div>
+                <textarea id="rleInput" placeholder="在此粘贴RLE格式..."></textarea>
+                <button id="loadRleBtn" class="btn small">加载RLE</button>
+            </div>
+
+            <div class="stats-section">
+                <h2>统计</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">活细胞</span>
+                        <span class="stat-value" id="cellCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">代数</span>
+                        <span class="stat-value" id="genCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">速率</span>
+                        <span class="stat-value" id="genRate">0/s</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+            <div class="canvas-info">
+                <span id="zoomInfo">缩放: 100%</span>
+                <span id="posInfo">位置: (0, 0)</span>
+                <span class="hint">左键绘制 | 右键擦除 | 滚轮缩放 | 中键拖拽平移</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="patterns.js"></script>
+    <script src="game.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
